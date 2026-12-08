@@ -1,4 +1,27 @@
-<!DOCTYPE html>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مولّد أكواد التفعيل — خاص</title>
+<style>body{font:16px/1.6 system-ui,Tahoma,sans-serif;max-width:560px;margin:0 auto;padding:20px;background:#f3f6fb;color:#17233d}.card{background:#fff;border:1px solid #e2e8f2;border-radius:14px;padding:18px}label{display:block;font-weight:700;margin:12px 0 4px;font-size:14px}input,select,textarea{width:100%;padding:10px;border:1px solid #cfd8e8;border-radius:10px;font:inherit}button{margin-top:14px;width:100%;padding:12px;border:0;border-radius:10px;background:#425ee8;color:#fff;font-weight:700;font-size:16px;font-family:inherit;cursor:pointer}.warn{background:#fff1f0;border:1px solid #f3cfcb;color:#a23a30;padding:10px 12px;border-radius:10px;font-size:13px;margin-bottom:14px}textarea{direction:ltr;font-size:12px;min-height:120px}h2{margin:0}</style></head><body>
+<div class="warn">⚠️ هذا الملف يحتوي على المفتاح الخاص لأكواد التفعيل. لا ترفعه على أي موقع ولا ترسله لأي شخص، واحتفظ به على جهازك فقط.</div>
+<div class="card"><h2>مولّد أكواد التفعيل</h2>
+<label for="n">اسم العميل</label><input id="n" autocomplete="off">
+<label for="d">مدة الاشتراك</label><select id="d"><option value="30">30 يومًا</option><option value="90">3 أشهر</option><option value="365">سنة</option><option value="0">مدى الحياة</option></select>
+<button id="g" type="button">إنشاء الكود</button>
+<label for="o">الكود (أرسله للعميل بعد الدفع)</label><textarea id="o" readonly></textarea>
+<button id="c" type="button" style="background:#16865b">نسخ الكود</button><p id="m" role="status"></p></div>
+<script>
+const PRIV={"kty": "EC", "x": "48UTgpiamK3DrqXK_OoZi3OogAG-TofJbQp1DHPxMNc", "y": "0W-whhs5alN4w4u1P-uFlVSMeLL19UYqoecuXbWjvvg", "crv": "P-256", "d": "CinA6cYQUiO2VLFupDtLHbOWNI4OtegW1flllYFN3OY"};
+const $=id=>document.getElementById(id);
+const iso=t=>{const x=new Date(t);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const b64=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+$('g').onclick=async()=>{
+  const n=$('n').value.trim(),days=Number($('d').value);
+  if(!n){$('m').textContent='اكتب اسم العميل أولًا.';return}
+  const pb=new TextEncoder().encode(JSON.stringify({n:n,x:days?iso(Date.now()+days*864e5):''}));
+  const key=await crypto.subtle.importKey('jwk',PRIV,{name:'ECDSA',namedCurve:'P-256'},false,['sign']);
+  const sig=new Uint8Array(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},key,pb));
+  $('o').value='QQP-'+b64(pb)+'.'+b64(sig);$('m').textContent='';
+};
+$('c').onclick=async()=>{const v=$('o').value;if(!v)return;try{await navigator.clipboard.writeText(v)}catch{$('o').select();document.execCommand('copy')}$('m').textContent='تم النسخ ✓'};
+</script></body></html><!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
@@ -7,13 +30,13 @@
 <title>Quick Quote Pro — Freelancer Edition</title>
 <style>
 :root{--bg:#f3f6fb;--card:#fff;--ink:#17233d;--muted:#697792;--line:#e2e8f2;--brand:#425ee8;--brand2:#263fc0;--good:#16865b;--soft:#eef1ff;--shadow:0 12px 35px rgba(27,44,91,.08)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;padding-bottom:84px}
 button,input,select,textarea{font:inherit}button{cursor:pointer}
 .app{max-width:1120px;margin:auto;padding:22px}
 header{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}
 .brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#526df5,#263fc0);display:grid;place-items:center;color:white;font-weight:900;font-size:20px;box-shadow:0 7px 18px #425ee844}
 h1{font-size:20px;margin:0;letter-spacing:-.5px}.tag{font-size:12px;color:var(--muted);margin:2px 0 0}
-.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:white;color:var(--ink);border-radius:10px;padding:10px 14px;font-weight:700}.btn.primary{background:var(--brand);border-color:var(--brand);color:white}.btn.primary:hover{background:var(--brand2)}.btn.soft{background:var(--soft);border-color:#dfe4ff;color:var(--brand)}.btn.danger{color:#b53b48}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:white;color:var(--ink);border-radius:10px;padding:10px 14px;font-weight:700;text-decoration:none}.btn.primary{background:var(--brand);border-color:var(--brand);color:white}.btn.primary:hover{background:var(--brand2)}.btn.soft{background:var(--soft);border-color:#dfe4ff;color:var(--brand)}.btn.danger{color:#b53b48}
 .layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr);gap:18px;align-items:start}
 .panel,.preview{background:var(--card);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}
 .panel{padding:20px}.panel h2{font-size:16px;margin:0 0 15px}.section{padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--line)}.section:last-child{border:0;margin:0;padding:0}
@@ -24,25 +47,28 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
 .inline{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.muted{color:var(--muted);font-size:12px}.preview-wrap{position:sticky;top:14px}.preview-top{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px}.preview-top h2{font-size:16px;margin:0}.paper{background:white;color:#1b2742;border:1px solid var(--line);border-radius:15px;padding:24px;box-shadow:var(--shadow)}
 .paper-head{display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid #263452;padding-bottom:17px}.paper-brand{font-size:20px;font-weight:900;overflow-wrap:anywhere}.quote-label{font-size:13px;color:#5267db;font-weight:900;text-transform:uppercase;letter-spacing:1px}
 .meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:17px 0}.meta small{display:block;color:#8290a8;font-size:10px;text-transform:uppercase;font-weight:800}.meta strong{font-size:13px;overflow-wrap:anywhere}
-table{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0 16px}th{text-align:left;color:#8290a8;font-size:10px;text-transform:uppercase;padding:9px 5px;border-bottom:1px solid #e7ebf2}td{padding:11px 5px;border-bottom:1px solid #edf0f5}th:last-child,td:last-child{text-align:right}.totals{margin-left:auto;max-width:230px}.total-row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:12px;color:#64718a}.total-row.grand{border-top:2px solid #263452;margin-top:6px;padding-top:11px;color:#17233d;font-size:17px;font-weight:900}
+table{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0 16px}th{text-align:start;color:#8290a8;font-size:10px;text-transform:uppercase;padding:9px 5px;border-bottom:1px solid #e7ebf2}td{padding:11px 5px;border-bottom:1px solid #edf0f5}th:last-child,td:last-child{text-align:end}.totals{margin-inline-start:auto;max-width:230px}.total-row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:12px;color:#64718a}.total-row.grand{border-top:2px solid #263452;margin-top:6px;padding-top:11px;color:#17233d;font-size:17px;font-weight:900}
 .notes{white-space:pre-wrap;border-top:1px solid #edf0f5;margin-top:17px;padding-top:12px;font-size:11px;color:#64718a}.paper-foot{margin-top:24px;text-align:center;color:#9aa5b8;font-size:10px}
 .history{margin-top:18px}.history-list{display:grid;gap:8px}.history-entry{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px}.history-entry strong{font-size:12px}.history-entry small{display:block;color:var(--muted);font-size:11px}
 .notice{margin-top:16px;padding:12px 14px;background:#fff8e8;border:1px solid #f1dfb8;color:#75551a;border-radius:11px;font-size:12px}
 .empty{color:#9aa5b8;text-align:center;padding:15px}
-.contact-cta{position:fixed;bottom:16px;right:16px;z-index:50;background:#16865b;color:#fff;border:0;border-radius:999px;padding:13px 18px;font-weight:800;box-shadow:0 8px 24px #0003;text-decoration:none;display:flex;align-items:center;gap:8px}
-.contact-cta:hover{background:#106b48}
 .contact-dock{position:fixed;bottom:14px;right:14px;z-index:60;display:flex;gap:8px;flex-wrap:wrap}
 .contact-dock a{border-radius:999px;padding:12px 16px;font-weight:800;box-shadow:0 8px 24px #0003;text-decoration:none;color:#fff}
 .contact-dock .subscribe{background:#425ee8}.contact-dock .contact{background:#16865b}
 .lock-screen{position:fixed;inset:0;z-index:100;background:#10182acc;display:none;align-items:center;justify-content:center;padding:18px}
-.lock-card{width:min(440px,100%);background:#fff;color:#17233d;border-radius:18px;padding:24px;box-shadow:0 20px 70px #0005;text-align:center}
-.lock-card h2{margin:0 0 10px}.lock-card p{color:#697792}.lock-actions{display:grid;gap:9px;margin-top:18px}
+.lock-card{width:min(440px,100%);background:#fff;color:#17233d;border-radius:18px;padding:24px;box-shadow:0 20px 70px #0005;text-align:center;max-height:100%;overflow:auto}
+.lock-card h2{margin:0 0 10px}.lock-card p{color:#697792}.lock-actions{display:grid;gap:9px;margin-top:10px}
 .lock-actions a,.lock-actions button{display:block;padding:12px;border-radius:10px;font-weight:800;text-decoration:none;border:0;font:inherit;cursor:pointer}
 .lock-sub{background:#425ee8;color:white}.lock-contact{background:#eaf7f0;color:#126b49}.lock-close{background:#f0f2f7;color:#35415a}
-@media print{.contact-cta,.contact-dock,.lock-screen{display:none!important}}
+.lock-code{display:grid;gap:8px;margin-top:14px}.lock-code button{padding:12px;border-radius:10px;font-weight:800;border:0;cursor:pointer}
+#codeMsg{min-height:1.4em;margin:8px 0 0;font-size:12px;color:#b53b48}
+.planbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px;padding:10px 14px;border-radius:12px;background:var(--soft);border:1px solid #dfe4ff;font-weight:700;font-size:13px}
+.planbar.pro{background:#eaf7f0;border-color:#c8e8d7;color:#126b49}.planbar.ended{background:#fff1f0;border-color:#f3cfcb;color:#a23a30}.planbar .btn{padding:6px 12px;font-size:12px}
+#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#17233d;color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;z-index:120;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}#toast.on{opacity:1}
+@media print{.contact-dock,.lock-screen,#toast{display:none!important}}
 @media(max-width:800px){.app{padding:14px}.layout{grid-template-columns:1fr}.preview-wrap{position:static}.panel{padding:15px}}
 @media(max-width:430px){header{align-items:flex-start}.actions .btn{padding:8px 10px;font-size:12px}.grid2{grid-template-columns:1fr}.items-head,.item{grid-template-columns:minmax(0,1fr) 55px 82px 34px;gap:5px}.item input{font-size:12px;padding:8px 6px}.paper{padding:17px}.paper-brand{font-size:17px}}
-@media print{body{background:white}.app{max-width:none;padding:0}.no-print,header,.panel,.preview-top,.history,.notice{display:none!important}.layout{display:block}.preview-wrap{position:static}.preview{border:0;box-shadow:none}.paper{border:0;box-shadow:none;padding:8mm}.paper-foot{margin-top:35px}}
+@media print{body{background:white;padding:0}.app{max-width:none;padding:0}.no-print,header,.panel,.preview-top,.history,.notice{display:none!important}.layout{display:block}.preview-wrap{position:static}.preview{border:0;box-shadow:none}.paper{border:0;box-shadow:none;padding:8mm}.paper-foot{margin-top:35px}}
 </style>
 </head>
 <body>
@@ -51,6 +77,7 @@ table{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0 16px}th{te
  <div class="brand"><div class="logo">Q</div><div><h1>Quick Quote Pro</h1><p class="tag">Professional quotes for independent freelancers</p></div></div>
  <div class="actions"><a class="btn" id="headerSubscribe" href="#" target="_blank" rel="noopener">Subscribe</a><a class="btn" id="headerContact" href="#" target="_blank" rel="noopener">Contact us</a><button class="btn" id="languageBtn">العربية</button><button class="btn soft" id="newBtn">＋ New quote</button></div>
 </header>
+<div class="planbar no-print" id="planBar"><span id="planText"></span><button class="btn soft" id="enterCode" type="button"></button></div>
 <div class="layout">
  <section class="panel no-print">
   <div class="section">
@@ -87,7 +114,7 @@ table{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0 16px}th{te
    <button class="btn" id="copyBtn">Copy summary</button>
   </div>
   <p class="muted" id="localNote">Demo version: quotes are stored in this browser on this device only.</p>
-  <div class="notice">This is the first freelancer-focused prototype. Trial counter is a browser-only demo. Secure accounts, payment processing and server-side subscription checks are not connected yet.</div>
+  <div class="notice" id="notice">This is the first freelancer-focused prototype. Activation codes are checked in the browser only; secure accounts, payment processing and server-side checks are not connected yet.</div>
  </section>
  <section class="preview-wrap">
   <div class="preview-top no-print"><h2 id="previewTitle">Live preview</h2><span class="muted">Updates as you type</span></div>
@@ -103,23 +130,34 @@ table{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0 16px}th{te
  <a class="contact" id="contactWhatsApp" href="#" target="_blank" rel="noopener">WhatsApp · Contact</a>
 </div>
 <div class="lock-screen" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
- <div class="lock-card"><h2 id="lockTitle">Your 2 free quotes are used</h2>
- <p id="lockMessage">Subscribe to continue using Quick Quote Pro. Contact us on WhatsApp to arrange your subscription.</p>
+ <div class="lock-card"><h2 id="lockTitle">Your free trial has ended</h2>
+ <p id="lockMessage">Upgrade to Pro to keep saving, printing and sharing quotes. After payment you will receive an activation code.</p>
+ <div class="lock-code"><input id="codeInput" autocomplete="off" spellcheck="false" dir="ltr" placeholder="QQP-…"><button class="lock-sub" id="activateBtn" type="button">Activate Pro</button></div>
+ <p id="codeMsg" role="status"></p>
  <div class="lock-actions"><a class="lock-sub" id="lockSubscribe" href="#" target="_blank" rel="noopener">Subscribe for $5/month</a>
  <a class="lock-contact" id="lockContact" href="#" target="_blank" rel="noopener">Contact us</a>
  <button class="lock-close" id="lockClose" type="button">Close</button></div></div></div>
+<div id="toast" class="no-print" role="status"></div>
 <script>
 (()=>{
-// Replace this placeholder with a dedicated business WhatsApp number in international format, digits only.
-// Example for Egypt: 20 followed by the number without the leading 0.
+/* ===== SETTINGS: edit these before publishing ===== */
+// Your business WhatsApp number, international format, digits only. Example for Egypt: 20 + number without the leading 0.
 const CONTACT_WHATSAPP = '201091085388';
+// Optional: a payment page link (Stripe / PayPal / any checkout). Leave empty to take payment through WhatsApp.
+const PAYMENT_URL = '';
+// Length of the free trial, in days.
+const TRIAL_DAYS = 1;
+// Public key used to check activation codes. It is safe to publish. The matching private key lives only in PRIVATE-license-generator.html.
+const PUBLIC_KEY = {kty:'EC',crv:'P-256',x:'48UTgpiamK3DrqXK_OoZi3OogAG-TofJbQp1DHPxMNc',y:'0W-whhs5alN4w4u1P-uFlVSMeLL19UYqoecuXbWjvvg'};
+/* ================================================== */
 const $=id=>document.getElementById(id);
-const today=new Date();
 const dateInput=d=>{const x=new Date(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
 const state={lang:'en',items:[{desc:'',qty:1,rate:''}]};
 const translations={
- en:{details:'Your business & client',business:'Your name / business',client:'Client name',email:'Client email (optional)',project:'Project title',quoteNo:'Quote number',valid:'Valid until',services:'Services & pricing',desc:'Description',qty:'Qty',rate:'Rate',add:'＋ Add service',discount:'Discount (%)',tax:'Tax (%)',currency:'Currency',payment:'Payment terms',notes:'Notes & terms',save:'Save quote',pdf:'Print / Save PDF',whats:'Share WhatsApp',copy:'Copy summary',preview:'Live preview',history:'Saved quotes on this device',local:'Demo version: quotes are stored in this browser on this device only.',quote:'QUOTE',to:'Prepared for',date:'Issue date',valid2:'Valid until',project2:'Project',subtotal:'Subtotal',discount2:'Discount',tax2:'Tax',total:'Total due',terms:'Payment terms',empty:'Add services to build your quote.',footer:'Thank you for considering my services.',noHistory:'No saved quotes yet.',saved:'Quote saved on this device.',copied:'Summary copied.',remove:'Remove service',new:'New quote',contact:'Contact us',subscribe:'Subscribe · $5/month',trialTitle:'Your 2 free quotes are used',trialMessage:'Subscribe to continue using Quick Quote Pro. Contact us on WhatsApp to arrange your subscription.',subscribeNow:'Subscribe for $5/month',close:'Close'},
- ar:{details:'بياناتك وبيانات العميل',business:'اسمك / اسم نشاطك',client:'اسم العميل',email:'بريد العميل (اختياري)',project:'اسم المشروع',quoteNo:'رقم عرض السعر',valid:'صالح حتى',services:'الخدمات والأسعار',desc:'وصف الخدمة',qty:'الكمية',rate:'السعر',add:'＋ إضافة خدمة',discount:'الخصم (%)',tax:'الضريبة (%)',currency:'العملة',payment:'شروط الدفع',notes:'ملاحظات وشروط',save:'حفظ العرض',pdf:'طباعة / حفظ PDF',whats:'مشاركة واتساب',copy:'نسخ الملخص',preview:'معاينة مباشرة',history:'العروض المحفوظة على الجهاز',local:'نسخة تجريبية: العروض محفوظة في المتصفح على هذا الجهاز فقط.',quote:'عرض سعر',to:'مقدم إلى',date:'تاريخ الإصدار',valid2:'صالح حتى',project2:'المشروع',subtotal:'الإجمالي الفرعي',discount2:'الخصم',tax2:'الضريبة',total:'الإجمالي المستحق',terms:'شروط الدفع',empty:'أضف الخدمات لإنشاء عرض السعر.',footer:'شكرًا لاهتمامك بخدماتي.',noHistory:'لا توجد عروض محفوظة بعد.',saved:'تم حفظ العرض على هذا الجهاز.',copied:'تم نسخ الملخص.',remove:'حذف الخدمة',new:'عرض جديد',contact:'تواصل معنا',subscribe:'اشترك · 5 دولارات شهريًا',trialTitle:'انتهت التجربتان المجانيتان',trialMessage:'اشترك لمواصلة استخدام Quick Quote Pro. تواصل معنا على واتساب لترتيب الاشتراك.',subscribeNow:'اشترك مقابل 5 دولارات شهريًا',close:'إغلاق'}
+ en:{details:'Your business & client',business:'Your name / business',client:'Client name',email:'Client email (optional)',project:'Project title',quoteNo:'Quote number',valid:'Valid until',services:'Services & pricing',desc:'Description',qty:'Qty',rate:'Rate',add:'＋ Add service',discount:'Discount (%)',tax:'Tax (%)',currency:'Currency',payment:'Payment terms',notes:'Notes & terms',save:'Save quote',pdf:'Print / Save PDF',whats:'Share WhatsApp',copy:'Copy summary',preview:'Live preview',history:'Saved quotes on this device',local:'Demo version: quotes are stored in this browser on this device only.',quote:'QUOTE',to:'Prepared for',date:'Issue date',valid2:'Valid until',project2:'Project',subtotal:'Subtotal',discount2:'Discount',tax2:'Tax',total:'Total due',terms:'Payment terms',empty:'Add services to build your quote.',footer:'Thank you for considering my services.',noHistory:'No saved quotes yet.',saved:'Quote saved on this device.',copied:'Summary copied.',remove:'Remove service',new:'New quote',contact:'Contact us',subscribe:'Subscribe · $5/month',trialTitle:'Your free trial has ended',trialMessage:'Upgrade to Pro to keep saving, printing and sharing quotes. After payment you will receive an activation code.',subscribeNow:'Subscribe for $5/month',close:'Close',
+  trialLeft:'Free trial: {n} day(s) left',trialEnded:'Free trial ended',proActive:'Pro active',until:'until',lifetime:'lifetime',enterCode:'Enter code',activateBtn:'Activate Pro',activateTitle:'Activate Pro',activateMsg:'Paste the activation code you received after payment.',codePh:'Paste your activation code (QQP-…)',invalidCode:'Invalid activation code.',expiredCode:'This code has expired.',noCrypto:'Activation needs a modern browser and an https page.',activated:'Pro activated. Thank you!',copyFail:'Copy failed.',saveFail:'Could not save on this device.',amount:'Amount',open:'Open',phBusiness:'e.g. Alex Design Studio',phClient:'e.g. Jordan Lee',phProject:'e.g. Brand identity package',phPay:'50% upfront, 50% on completion',phNotes:'Add project scope, delivery time, revisions, or other terms...',notice:'This is the first freelancer-focused prototype. Activation codes are checked in the browser only; secure accounts, payment processing and server-side checks are not connected yet.'},
+ ar:{details:'بياناتك وبيانات العميل',business:'اسمك / اسم نشاطك',client:'اسم العميل',email:'بريد العميل (اختياري)',project:'اسم المشروع',quoteNo:'رقم عرض السعر',valid:'صالح حتى',services:'الخدمات والأسعار',desc:'وصف الخدمة',qty:'الكمية',rate:'السعر',add:'＋ إضافة خدمة',discount:'الخصم (%)',tax:'الضريبة (%)',currency:'العملة',payment:'شروط الدفع',notes:'ملاحظات وشروط',save:'حفظ العرض',pdf:'طباعة / حفظ PDF',whats:'مشاركة واتساب',copy:'نسخ الملخص',preview:'معاينة مباشرة',history:'العروض المحفوظة على الجهاز',local:'نسخة تجريبية: العروض محفوظة في المتصفح على هذا الجهاز فقط.',quote:'عرض سعر',to:'مقدم إلى',date:'تاريخ الإصدار',valid2:'صالح حتى',project2:'المشروع',subtotal:'الإجمالي الفرعي',discount2:'الخصم',tax2:'الضريبة',total:'الإجمالي المستحق',terms:'شروط الدفع',empty:'أضف الخدمات لإنشاء عرض السعر.',footer:'شكرًا لاهتمامك بخدماتي.',noHistory:'لا توجد عروض محفوظة بعد.',saved:'تم حفظ العرض على هذا الجهاز.',copied:'تم نسخ الملخص.',remove:'حذف الخدمة',new:'عرض جديد',contact:'تواصل معنا',subscribe:'اشترك · 5 دولارات شهريًا',trialTitle:'انتهت الفترة التجريبية',trialMessage:'رقِّ إلى Pro لمواصلة حفظ العروض وطباعتها ومشاركتها. بعد الدفع ستستلم كود تفعيل.',subscribeNow:'اشترك مقابل 5 دولارات شهريًا',close:'إغلاق',
+  trialLeft:'التجربة المجانية: متبقي {n} يوم',trialEnded:'انتهت التجربة المجانية',proActive:'النسخة Pro مفعّلة',until:'حتى',lifetime:'مدى الحياة',enterCode:'إدخال الكود',activateBtn:'تفعيل Pro',activateTitle:'تفعيل Pro',activateMsg:'الصق كود التفعيل الذي استلمته بعد الدفع.',codePh:'الصق كود التفعيل (QQP-…)',invalidCode:'كود التفعيل غير صحيح.',expiredCode:'انتهت صلاحية هذا الكود.',noCrypto:'التفعيل يحتاج متصفحًا حديثًا وصفحة بـ https.',activated:'تم تفعيل Pro. شكرًا لك!',copyFail:'تعذّر النسخ.',saveFail:'تعذّر الحفظ على هذا الجهاز.',amount:'المبلغ',open:'فتح',phBusiness:'مثال: استوديو أليكس للتصميم',phClient:'مثال: محمد أحمد',phProject:'مثال: تصميم هوية بصرية',phPay:'50% مقدمًا و50% عند التسليم',phNotes:'أضف نطاق العمل ومدة التسليم وعدد التعديلات وأي شروط أخرى...',notice:'هذه أول نسخة تجريبية للمستقلين. أكواد التفعيل تُفحص داخل المتصفح فقط، ولم يتم ربط الحسابات الآمنة أو الدفع أو التحقق من جهة الخادم بعد.'}
 };
 const keys={detailsTitle:'details',businessLabel:'business',clientLabel:'client',emailLabel:'email',projectLabel:'project',quoteNoLabel:'quoteNo',validLabel:'valid',servicesTitle:'services',descriptionHead:'desc',qtyHead:'qty',priceHead:'rate',addItem:'add',discountLabel:'discount',taxLabel:'tax',currencyLabel:'currency',paymentLabel:'payment',notesTitle:'notes',saveBtn:'save',pdfBtn:'pdf',whatsBtn:'whats',copyBtn:'copy',previewTitle:'preview',historyTitle:'history',localNote:'local',newBtn:'new'};
 function tr(k){return translations[state.lang][k]}
@@ -130,23 +168,75 @@ function money(v){try{return new Intl.NumberFormat(state.lang==='ar'?'ar-EG':'en
 function getData(){return {business:val('business'),client:val('client'),email:val('email'),project:val('project'),quoteNo:val('quoteNo'),validUntil:val('validUntil'),discount:val('discount'),tax:val('tax'),currency:val('currency'),paymentTerms:val('paymentTerms'),notes:val('notes'),items:state.items}}
 function totals(){const sub=state.items.reduce((s,i)=>s+n(i.qty)*n(i.rate),0),discount=sub*Math.min(n(val('discount')),100)/100,base=sub-discount,tax=base*n(val('tax'))/100;return{sub,discount,tax,total:base+tax}}
 function renderItems(){const root=$('items');root.innerHTML='';state.items.forEach((it,i)=>{const row=document.createElement('div');row.className='item';row.innerHTML=`<input aria-label="${tr('desc')}" placeholder="${tr('desc')}" value="${esc(it.desc)}"><input aria-label="${tr('qty')}" type="number" min="0" step="any" value="${esc(it.qty)}"><input aria-label="${tr('rate')}" type="number" min="0" step="any" placeholder="0.00" value="${esc(it.rate)}"><button class="remove" type="button" aria-label="${tr('remove')}">×</button>`;const inputs=row.querySelectorAll('input');inputs[0].oninput=e=>{it.desc=e.target.value;renderPreview()};inputs[1].oninput=e=>{it.qty=e.target.value;renderPreview()};inputs[2].oninput=e=>{it.rate=e.target.value;renderPreview()};row.querySelector('button').onclick=()=>{state.items.splice(i,1);if(!state.items.length)state.items.push({desc:'',qty:1,rate:''});renderItems();renderPreview()};root.appendChild(row)})}
-function renderPreview(){const d=getData(),t=totals(),ar=state.lang==='ar';const rows=state.items.filter(i=>i.desc.trim()||n(i.rate)>0).map(i=>`<tr><td>${esc(i.desc||'—')}</td><td>${n(i.qty)}</td><td>${money(n(i.rate))}</td><td>${money(n(i.qty)*n(i.rate))}</td></tr>`).join('');$('paper').innerHTML=`<div class="paper-head"><div><div class="paper-brand">${esc(d.business||'Your Business')}</div><div style="font-size:11px;color:#8190a8;margin-top:4px">${esc(d.email||'')}</div></div><div style="text-align:right"><div class="quote-label">${tr('quote')}</div><strong>${esc(d.quoteNo||'QQ-001')}</strong></div></div><div class="meta"><div><small>${tr('to')}</small><strong>${esc(d.client||'—')}</strong></div><div><small>${tr('date')}</small><strong>${new Date().toLocaleDateString(ar?'ar-EG':'en-GB')}</strong></div><div><small>${tr('project2')}</small><strong>${esc(d.project||'—')}</strong></div><div><small>${tr('valid2')}</small><strong>${esc(d.validUntil||'—')}</strong></div></div><table><thead><tr><th>${tr('desc')}</th><th>${tr('qty')}</th><th>${tr('rate')}</th><th>${tr('total')}</th></tr></thead><tbody>${rows||`<tr><td colspan="4" class="empty">${tr('empty')}</td></tr>`}</tbody></table><div class="totals"><div class="total-row"><span>${tr('subtotal')}</span><strong>${money(t.sub)}</strong></div>${t.discount?`<div class="total-row"><span>${tr('discount2')}</span><strong>−${money(t.discount)}</strong></div>`:''}${t.tax?`<div class="total-row"><span>${tr('tax2')}</span><strong>${money(t.tax)}</strong></div>`:''}<div class="total-row grand"><span>${tr('total')}</span><strong>${money(t.total)}</strong></div></div>${d.paymentTerms?`<div class="notes"><b>${tr('terms')}:</b> ${esc(d.paymentTerms)}</div>`:''}${d.notes?`<div class="notes">${esc(d.notes)}</div>`:''}<div class="paper-foot">${tr('footer')}</div>`}
-function applyLanguage(){const ar=state.lang==='ar';document.documentElement.lang=state.lang;document.documentElement.dir=ar?'rtl':'ltr';Object.entries(keys).forEach(([id,k])=>$(id).textContent=tr(k));$('languageBtn').textContent=ar?'English':'العربية';$('addItem').textContent=tr('add');$('headerContact').textContent=tr('contact');$('contactWhatsApp').textContent='WhatsApp · '+tr('contact');$('headerSubscribe').textContent=tr('subscribe');$('subscribeWhatsApp').textContent=tr('subscribe');$('lockTitle').textContent=tr('trialTitle');$('lockMessage').textContent=tr('trialMessage');$('lockSubscribe').textContent=tr('subscribeNow');$('lockContact').textContent=tr('contact');$('lockClose').textContent=tr('close');const contactUrl='https://wa.me/'+CONTACT_WHATSAPP+'?text='+encodeURIComponent(ar?'مرحبًا، أريد الاستفسار عن خدماتكم.':'Hello, I would like to ask about your services.');const subscribeUrl='https://wa.me/'+CONTACT_WHATSAPP+'?text='+encodeURIComponent(ar?'مرحبًا، أريد الاشتراك في Quick Quote Pro مقابل 5 دولارات شهريًا.':'Hello, I would like to subscribe to Quick Quote Pro for $5/month.');$('headerContact').href=contactUrl;$('contactWhatsApp').href=contactUrl;$('headerSubscribe').href=subscribeUrl;$('subscribeWhatsApp').href=subscribeUrl;$('lockContact').href=contactUrl;$('lockSubscribe').href=subscribeUrl;renderItems();renderPreview();renderHistory()}
-function quoteSummary(){const d=getData(),t=totals();return [`${tr('quote')}: ${d.business||''}`,`${tr('to')}: ${d.client||''}`,`${tr('project2')}: ${d.project||''}`,...state.items.map(i=>`${i.desc} — ${i.qty} × ${money(n(i.rate))}`),`${tr('subtotal')}: ${money(t.sub)}`,`${tr('total')}: ${money(t.total)}`,d.notes||''].filter(Boolean).join('\n')}
-function renderHistory(){let list=[];try{list=JSON.parse(localStorage.getItem('qqpro_history')||'[]')}catch{};const root=$('historyList');root.innerHTML='';if(!list.length){root.innerHTML=`<div class="empty">${tr('noHistory')}</div>`;return}list.slice().reverse().forEach((q,idx)=>{const e=document.createElement('div');e.className='history-entry';const info=document.createElement('div');info.innerHTML=`<strong>${esc(q.project||q.quoteNo||'Untitled quote')}</strong><small>${esc(q.client||'No client')} · ${esc(q.currency)} · ${new Date(q.savedAt).toLocaleDateString()}</small>`;const b=document.createElement('button');b.className='btn';b.textContent=state.lang==='ar'?'فتح':'Open';b.onclick=()=>loadQuote(q);e.append(info,b);root.appendChild(e)})}
+function renderPreview(){const d=getData(),t=totals(),ar=state.lang==='ar';const rows=state.items.filter(i=>i.desc.trim()||n(i.rate)>0).map(i=>`<tr><td>${esc(i.desc||'—')}</td><td>${n(i.qty)}</td><td>${money(n(i.rate))}</td><td>${money(n(i.qty)*n(i.rate))}</td></tr>`).join('');$('paper').innerHTML=`<div class="paper-head"><div><div class="paper-brand">${esc(d.business||'Your Business')}</div><div style="font-size:11px;color:#8190a8;margin-top:4px">${esc(d.email||'')}</div></div><div style="text-align:end"><div class="quote-label">${tr('quote')}</div><strong>${esc(d.quoteNo||'QQ-001')}</strong></div></div><div class="meta"><div><small>${tr('to')}</small><strong>${esc(d.client||'—')}</strong></div><div><small>${tr('date')}</small><strong>${new Date().toLocaleDateString(ar?'ar-EG':'en-GB')}</strong></div><div><small>${tr('project2')}</small><strong>${esc(d.project||'—')}</strong></div><div><small>${tr('valid2')}</small><strong>${d.validUntil?esc(new Date(d.validUntil+'T00:00').toLocaleDateString(ar?'ar-EG':'en-GB')):'—'}</strong></div></div><table><thead><tr><th>${tr('desc')}</th><th>${tr('qty')}</th><th>${tr('rate')}</th><th>${tr('amount')}</th></tr></thead><tbody>${rows||`<tr><td colspan="4" class="empty">${tr('empty')}</td></tr>`}</tbody></table><div class="totals"><div class="total-row"><span>${tr('subtotal')}</span><strong>${money(t.sub)}</strong></div>${t.discount?`<div class="total-row"><span>${tr('discount2')}</span><strong>−${money(t.discount)}</strong></div>`:''}${t.tax?`<div class="total-row"><span>${tr('tax2')}</span><strong>${money(t.tax)}</strong></div>`:''}<div class="total-row grand"><span>${tr('total')}</span><strong>${money(t.total)}</strong></div></div>${d.paymentTerms?`<div class="notes"><b>${tr('terms')}:</b> ${esc(d.paymentTerms)}</div>`:''}${d.notes?`<div class="notes">${esc(d.notes)}</div>`:''}<div class="paper-foot">${tr('footer')}</div>`}
+function applyLanguage(){const ar=state.lang==='ar';document.documentElement.lang=state.lang;document.documentElement.dir=ar?'rtl':'ltr';Object.entries(keys).forEach(([id,k])=>$(id).textContent=tr(k));$('languageBtn').textContent=ar?'English':'العربية';$('addItem').textContent=tr('add');$('headerContact').textContent=tr('contact');$('contactWhatsApp').textContent='WhatsApp · '+tr('contact');$('headerSubscribe').textContent=tr('subscribe');$('subscribeWhatsApp').textContent=tr('subscribe');$('lockTitle').textContent=tr('trialTitle');$('lockMessage').textContent=tr('trialMessage');$('lockSubscribe').textContent=tr('subscribeNow');$('lockContact').textContent=tr('contact');$('lockClose').textContent=tr('close');const contactUrl='https://wa.me/'+CONTACT_WHATSAPP+'?text='+encodeURIComponent(ar?'مرحبًا، أريد الاستفسار عن خدماتكم.':'Hello, I would like to ask about your services.');const subscribeUrl=PAYMENT_URL||'https://wa.me/'+CONTACT_WHATSAPP+'?text='+encodeURIComponent(ar?'مرحبًا، أريد الاشتراك في Quick Quote Pro مقابل 5 دولارات شهريًا.':'Hello, I would like to subscribe to Quick Quote Pro for $5/month.');$('headerContact').href=contactUrl;$('contactWhatsApp').href=contactUrl;$('headerSubscribe').href=subscribeUrl;$('subscribeWhatsApp').href=subscribeUrl;$('lockContact').href=contactUrl;$('lockSubscribe').href=subscribeUrl;Object.entries({business:'phBusiness',client:'phClient',project:'phProject',paymentTerms:'phPay',notes:'phNotes'}).forEach(([id,k])=>$(id).placeholder=tr(k));$('notice').textContent=tr('notice');renderItems();renderPreview();renderHistory();renderPlan()}
+function quoteSummary(){const d=getData(),t=totals();return [`${tr('quote')}: ${d.business||''}`,`${tr('to')}: ${d.client||''}`,`${tr('project2')}: ${d.project||''}`,...state.items.filter(i=>i.desc.trim()||n(i.rate)>0).map(i=>`${i.desc||'—'} — ${n(i.qty)} × ${money(n(i.rate))}`),`${tr('subtotal')}: ${money(t.sub)}`,`${tr('total')}: ${money(t.total)}`,d.notes||''].filter(Boolean).join('\n')}
+function renderHistory(){let list=[];try{list=JSON.parse(localStorage.getItem('qqpro_history')||'[]')}catch{};const root=$('historyList');root.innerHTML='';if(!list.length){root.innerHTML=`<div class="empty">${tr('noHistory')}</div>`;return}list.slice().reverse().forEach(q=>{const e=document.createElement('div');e.className='history-entry';const info=document.createElement('div');info.innerHTML=`<strong>${esc(q.project||q.quoteNo||'Untitled quote')}</strong><small>${esc(q.client||'No client')} · ${esc(q.currency)} · ${new Date(q.savedAt).toLocaleDateString()}</small>`;const b=document.createElement('button');b.className='btn';b.textContent=tr('open');b.onclick=()=>loadQuote(q);e.append(info,b);root.appendChild(e)})}
 function loadQuote(d){['business','client','email','project','quoteNo','validUntil','discount','tax','currency','paymentTerms','notes'].forEach(k=>{if(d[k]!==undefined)$(k).value=d[k]});state.items=d.items||[{desc:'',qty:1,rate:''}];renderItems();renderPreview();window.scrollTo({top:0,behavior:'smooth'})}
-function saveQuote(){if(!canUseFeature())return;const d=getData();d.savedAt=new Date().toISOString();let list=[];try{list=JSON.parse(localStorage.getItem('qqpro_history')||'[]')}catch{};list.push(d);localStorage.setItem('qqpro_history',JSON.stringify(list.slice(-50)));renderHistory();alert(tr('saved'))}
-function newQuote(){currentQuoteCounted=false;['client','email','project','validUntil','discount','tax','paymentTerms','notes'].forEach(k=>$(k).value='');$('quoteNo').value='QQ-'+String(Date.now()).slice(-6);state.items=[{desc:'',qty:1,rate:''}];renderItems();renderPreview()}
-let trialCount=0;try{trialCount=Number(localStorage.getItem('qqpro_trial_count')||0)}catch{}
-let currentQuoteCounted=false;
-function showSubscription(){$('lockScreen').style.display='flex'}
+function saveQuote(){if(!canUseFeature())return;const d=getData();d.savedAt=new Date().toISOString();let list=[];try{list=JSON.parse(localStorage.getItem('qqpro_history')||'[]')}catch{};list.push(d);try{localStorage.setItem('qqpro_history',JSON.stringify(list.slice(-50)))}catch{toast(tr('saveFail'));return}renderHistory();toast(tr('saved'))}
+function newQuote(){['client','email','project','validUntil','discount','tax','paymentTerms','notes'].forEach(k=>$(k).value='');$('quoteNo').value='QQ-'+String(Date.now()).slice(-6);state.items=[{desc:'',qty:1,rate:''}];renderItems();renderPreview()}
+
+/* ===== Free trial + Pro activation ===== */
+const DAY=86400000;
+function LS(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{}return null}
+// Never lets the clock go backwards (basic protection against changing the device date to extend the trial).
+function nowSafe(){const x=Math.max(Date.now(),Number(LS('qqpro_last'))||0);LS('qqpro_last',String(x));return x}
+let trialStart=Number(LS('qqpro_trial_start'))||0;
+if(!trialStart){trialStart=nowSafe();LS('qqpro_trial_start',String(trialStart))}
+let license=null;
+const isPro=()=>!!license&&!license.expired;
+const trialLeft=()=>Math.max(0,Math.ceil((trialStart+TRIAL_DAYS*DAY-nowSafe())/DAY));
+const b64u=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+async function verifyLicense(code){
+  try{
+    if(!window.crypto||!crypto.subtle)return 'nocrypto';
+    const[p,s]=String(code).replace(/\s+/g,'').replace(/^QQP-/,'').split('.');
+    if(!p||!s)return null;
+    const key=await crypto.subtle.importKey('jwk',PUBLIC_KEY,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+    if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,b64u(s),b64u(p)))return null;
+    const d=JSON.parse(new TextDecoder().decode(b64u(p)));
+    if(!d||typeof d!=='object')return null;
+    d.expired=!!d.x&&nowSafe()>new Date(d.x+'T23:59:59').getTime();
+    return d;
+  }catch{return null}
+}
+function canUseFeature(){if(isPro()||trialLeft()>0)return true;showSubscription();return false}
+function showSubscription(){const ended=!isPro()&&trialLeft()<=0;$('lockTitle').textContent=tr(ended?'trialTitle':'activateTitle');$('lockMessage').textContent=tr(ended?'trialMessage':'activateMsg');$('codeMsg').textContent='';$('lockScreen').style.display='flex'}
 function hideSubscription(){$('lockScreen').style.display='none'}
-function canUseFeature(){if(currentQuoteCounted)return true;if(trialCount>=2){showSubscription();return false;}trialCount++;currentQuoteCounted=true;try{localStorage.setItem('qqpro_trial_count',String(trialCount))}catch{}return true;}
+function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2400)}
+function renderPlan(){
+  const pro=isPro(),left=trialLeft();let txt;
+  if(pro)txt='✓ '+tr('proActive')+' · '+(license.x?tr('until')+' '+license.x:tr('lifetime'));
+  else txt=(left>0?tr('trialLeft').replace('{n}',left):tr('trialEnded'))+(license&&license.expired?' · '+tr('expiredCode'):'');
+  $('planText').textContent=txt;
+  $('planBar').className='planbar no-print'+(pro?' pro':left>0?'':' ended');
+  $('enterCode').textContent=tr('enterCode');$('enterCode').style.display=pro?'none':'';
+  $('headerSubscribe').style.display=$('subscribeWhatsApp').style.display=pro?'none':'';
+  $('activateBtn').textContent=tr('activateBtn');$('codeInput').placeholder=tr('codePh');
+}
+async function activate(){
+  const code=$('codeInput').value.trim(),m=$('codeMsg');
+  if(!code)return;
+  const r=await verifyLicense(code);
+  if(r==='nocrypto'){m.textContent=tr('noCrypto');return}
+  if(!r){m.textContent=tr('invalidCode');return}
+  if(r.expired){m.textContent=tr('expiredCode');return}
+  license=r;LS('qqpro_license',code);$('codeInput').value='';m.textContent='';hideSubscription();renderPlan();toast(tr('activated'));
+}
+/* ======================================= */
+
 $('lockClose').onclick=hideSubscription;$('lockScreen').onclick=e=>{if(e.target===$('lockScreen'))hideSubscription()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hideSubscription()});
+$('enterCode').onclick=showSubscription;$('activateBtn').onclick=activate;
+$('codeInput').addEventListener('keydown',e=>{if(e.key==='Enter')activate()});
 $('quoteNo').value='QQ-'+String(Date.now()).slice(-6);$('validUntil').value=dateInput(Date.now()+14*86400000);
 $('addItem').onclick=()=>{state.items.push({desc:'',qty:1,rate:''});renderItems();renderPreview()};
 ['business','client','email','project','quoteNo','validUntil','discount','tax','currency','paymentTerms','notes'].forEach(id=>$(id).addEventListener('input',renderPreview));
-$('saveBtn').onclick=saveQuote;$('pdfBtn').onclick=()=>{if(canUseFeature())window.print()};$('whatsBtn').onclick=()=>{if(canUseFeature())window.open('https://wa.me/?text='+encodeURIComponent(quoteSummary()),'_blank','noopener')};$('copyBtn').onclick=async()=>{if(!canUseFeature())return;try{await navigator.clipboard.writeText(quoteSummary());alert(tr('copied'))}catch{alert('Copy is not available in this browser.')}};$('newBtn').onclick=newQuote;$('languageBtn').onclick=()=>{state.lang=state.lang==='en'?'ar':'en';applyLanguage()};
+$('saveBtn').onclick=saveQuote;$('pdfBtn').onclick=()=>{if(canUseFeature())window.print()};$('whatsBtn').onclick=()=>{if(canUseFeature())window.open('https://wa.me/?text='+encodeURIComponent(quoteSummary()),'_blank','noopener')};
+$('copyBtn').onclick=async()=>{if(!canUseFeature())return;const x=quoteSummary();let ok=false;try{await navigator.clipboard.writeText(x);ok=true}catch{try{const a=document.createElement('textarea');a.value=x;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();ok=document.execCommand('copy');a.remove()}catch{}}toast(ok?tr('copied'):tr('copyFail'))};
+$('newBtn').onclick=newQuote;$('languageBtn').onclick=()=>{state.lang=state.lang==='en'?'ar':'en';applyLanguage()};
+const savedCode=LS('qqpro_license');
+if(savedCode)verifyLicense(savedCode).then(r=>{license=r&&typeof r==='object'?r:null;renderPlan()});
 applyLanguage();
 })();
 </script>
